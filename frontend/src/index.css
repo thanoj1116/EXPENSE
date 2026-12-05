@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@keyframes cordPullSpring {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(28px); }
+  100% { transform: translateY(0); }
+}
+
+.animate-cord-bounce {
+  animation: cordPullSpring 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.gpu-bar {
+  transform-origin: left center;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cord-bounce {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .gpu-bar {
+    transition: opacity 150ms ease !important;
+  }
+}
